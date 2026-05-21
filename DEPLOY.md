@@ -1,41 +1,28 @@
-# Production launch — «Йога рядом»
+# Production deploy (no cron)
 
-Recommended host: **[Render.com](https://render.com)** (HTTPS, PostgreSQL, works from Russia without VPN).
-
----
-
-## What gets deployed
-
-| Service | Role |
-|---------|------|
-| **yoga-db** | PostgreSQL database |
-| **yoga-api** | FastAPI backend (`/api/...`) |
-| **yoga-web** | Next.js site (public URL) |
-| **yoga-crawl-weekly** | Crawler cron (Sundays 04:00 UTC) |
-
-Config file: `render.yaml` (Blueprint).
+Two options: **full website** (frontend + API + database) or **frontend only**.
 
 ---
 
-## Step 1 — Push code to GitHub
+## Option 1 — Full website on Render (recommended)
+
+Deploys: PostgreSQL + FastAPI API + Next.js site. **No scheduled crawler.**
+
+### 1. Push to GitHub
 
 ```bash
 cd yoga-aggregator
 
-# If git was broken or never committed:
-rm -rf .git
+rm -rf .git   # only if git was never set up correctly
 git init
 git add .
 git commit -m "Yoga aggregator production"
 
-# GitHub CLI (logged in: gh auth login)
+gh auth login   # if needed
 gh repo create yoga-aggregator --public --source=. --remote=origin --push
 ```
 
-Without `gh`:
-
-1. Create an empty repo on GitHub, e.g. `yoga-aggregator`.
-2. Run:
+Without GitHub CLI: create repo on GitHub, then:
 
 ```bash
 git remote add origin https://github.com/YOUR_USER/yoga-aggregator.git
@@ -43,133 +30,124 @@ git branch -M main
 git push -u origin main
 ```
 
-**Check:** `node_modules/`, `.next/`, `backend/.venv/` must **not** be in the repo (they are in `.gitignore`).
+Do **not** commit `node_modules/`, `.next/`, or `backend/.venv/` (listed in `.gitignore`).
 
----
+### 2. Create services on Render
 
-## Step 2 — Deploy on Render (Blueprint)
+1. [dashboard.render.com](https://dashboard.render.com) → **New** → **Blueprint**
+2. Connect repo `yoga-aggregator`
+3. Render reads `render.yaml` and creates:
+   - **yoga-db** — PostgreSQL
+   - **yoga-api** — backend
+   - **yoga-web** — public site
+4. Click **Apply** and wait until all three are **Live** (~10–20 min first time)
 
-1. Open [dashboard.render.com](https://dashboard.render.com) and sign in.
-2. **New** → **Blueprint**.
-3. Connect GitHub and select the `yoga-aggregator` repository.
-4. Render detects `render.yaml` → **Apply**.
-5. Wait until all services are **Live** (first build ~10–20 min).
+Env vars are wired automatically (`DATABASE_URL`, `NEXT_PUBLIC_API_URL`, `CORS_ORIGINS`, `ADMIN_KEY`).
 
-Render sets automatically:
+### 3. Load class data (manual, one time)
 
-- `DATABASE_URL` on API and cron
-- `NEXT_PUBLIC_API_URL` on the frontend (API URL)
-- `CORS_ORIGINS` on the API (frontend URL)
-- `ADMIN_KEY` on the API (random secret)
+The database has cities/studios from seed, but **schedules** need a one-off crawl:
 
----
-
-## Step 3 — Fill schedule data (first time)
-
-The DB starts empty of classes until the crawler runs once.
-
-**Option A — Render Shell (yoga-api service → Shell):**
+**Render → yoga-api → Shell:**
 
 ```bash
 python -m app.cron_weekly
 ```
 
-Takes ~15–30 minutes (HTTP checks for all cities).
-
-**Option B — curl from your machine:**
-
-1. Render → **yoga-api** → **Environment** → copy `ADMIN_KEY`.
-2. Copy the API URL (e.g. `https://yoga-api-xxxx.onrender.com`).
+(~15–30 min), **or** from your laptop:
 
 ```bash
-curl -X POST "https://yoga-api-xxxx.onrender.com/api/admin/crawl" \
+curl -X POST "https://YOUR-yoga-api.onrender.com/api/admin/crawl" \
   -H "X-Admin-Key: YOUR_ADMIN_KEY"
 ```
 
----
+(`ADMIN_KEY` is in **yoga-api** → **Environment**.)
 
-## Step 4 — Verify
+To refresh data later, run the same command again — there is **no automatic cron**.
 
-| Check | URL |
-|-------|-----|
-| Site | **yoga-web** → open `RENDER_EXTERNAL_URL` |
-| API health | `https://yoga-api-xxxx.onrender.com/api/health` |
-| API docs | `.../docs` |
-| Cities | `.../api/cities` (should list 12 cities) |
+### 4. Check
 
-Open the site → pick a city → classes should appear.
+| What | Where |
+|------|--------|
+| **Your site** | **yoga-web** → URL at top |
+| API docs | `https://yoga-api-….onrender.com/docs` |
+| Health | `…/api/health` |
 
----
+Open the site → choose a city → classes should list.
 
-## Production URLs
+### 5. Custom domain (optional)
 
-After deploy, in the Render dashboard:
+Render → **yoga-web** → **Settings** → **Custom Domains**.
 
-- **Public site:** service **yoga-web** → top URL.
-- **API:** service **yoga-api** → top URL.
-
-Optional: add a custom domain in Render → **Settings** → **Custom Domains** (for `yoga-web` and/or `yoga-api`).
+If the API URL changes, set `NEXT_PUBLIC_API_URL` on **yoga-web** and **Redeploy** (value is baked in at build time).
 
 ---
 
-## Environment variables (reference)
+## Option 2 — Frontend only on Vercel
 
-| Variable | Service | Description |
-|----------|---------|-------------|
-| `DATABASE_URL` | api, cron | Postgres (set by Render) |
-| `NEXT_PUBLIC_API_URL` | web | API URL with `https://` (build time) |
-| `CORS_ORIGINS` | api | Frontend URL |
-| `ADMIN_KEY` | api | Secret for `POST /api/admin/crawl` |
-| `CRAWL_INTERVAL_DAYS` | cron | Default 7 (weekly job in `render.yaml`) |
+No database, no API on the server. City list works; **schedules do not** until you add an API URL.
 
-Manual override only if Blueprint linking fails: set `CORS_ORIGINS` and `NEXT_PUBLIC_API_URL` to the real `https://...onrender.com` URLs, then **Redeploy** the web service (frontend bakes API URL at build time).
+See **[DEPLOY-FRONTEND.md](./DEPLOY-FRONTEND.md)**.
 
----
+Summary:
 
-## Free tier notes
-
-- Services **sleep** after ~15 min idle; first visit may take **30–60 s**.
-- For always-on production, use a paid Render plan or a VPS (below).
+1. [vercel.com/new](https://vercel.com/new) → import repo
+2. **Root Directory:** `frontend`
+3. Deploy
+4. Later: `NEXT_PUBLIC_API_URL` = your API URL → Redeploy
 
 ---
 
-## Alternative — VPS / Docker (Russia-friendly hosts)
-
-On a server with Docker (Timeweb, Selectel, etc.):
+## Option 3 — VPS with Docker (no cron)
 
 ```bash
 cd yoga-aggregator
 cp .env.example .env
-# Edit .env: CORS_ORIGINS=https://your-domain.com
+# Set CORS_ORIGINS=https://your-domain.com
 
-docker compose up -d --build
+docker compose up -d --build db api web
+# Do NOT start the scheduler service
+
 docker compose exec api python -m app.db.seed
-docker compose exec api python -m app.cron_weekly
+docker compose exec api python -m app.cron_weekly   # manual, when you want data
 ```
 
-Expose ports **3000** (web) and **8000** (api), or put **nginx** in front with TLS.
+Put nginx + TLS in front of ports 3000 (web) and 8000 (api).
 
 ---
 
-## Local development (not production)
+## Environment variables
 
-```bash
-cd yoga-aggregator
-./scripts/start-local.sh
-```
+| Variable | Service | Notes |
+|----------|---------|--------|
+| `DATABASE_URL` | api | Auto on Render |
+| `NEXT_PUBLIC_API_URL` | web | API `https://…` URL; rebuild web after change |
+| `CORS_ORIGINS` | api | Frontend `https://…` URL |
+| `ADMIN_KEY` | api | For `POST /api/admin/crawl` only |
 
-- Site: http://localhost:3000  
-- API: http://localhost:8000/docs  
-- DB: SQLite file `backend/yoga_local.db`
+---
+
+## Free tier
+
+Render free services **sleep** when idle; first visit after sleep can take **30–60 seconds**.
 
 ---
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---------|-----|
-| Empty class list | Run Step 3 (`cron_weekly` or admin crawl) |
-| Frontend cannot reach API | Check `NEXT_PUBLIC_API_URL`, redeploy **yoga-web** |
-| CORS error in browser | Set `CORS_ORIGINS` to exact frontend URL on **yoga-api** |
-| Slow first load | Free tier cold start; wait or upgrade plan |
-| `git commit` hangs | Ensure `node_modules` and `.venv` are not staged |
+| Issue | Fix |
+|-------|-----|
+| No classes | Run Step 3 (manual crawl) |
+| CORS error | Set `CORS_ORIGINS` on api to exact frontend URL |
+| Frontend can’t reach API | Fix `NEXT_PUBLIC_API_URL`, redeploy **yoga-web** |
+| Want automatic weekly crawl | Optional file `render.with-cron.yaml` (add cron service yourself) |
+
+---
+
+## Local dev (not production)
+
+```bash
+./scripts/start-local.sh
+```
+
+Site: http://localhost:3000 · API: http://localhost:8000/docs

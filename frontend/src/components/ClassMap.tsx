@@ -15,7 +15,6 @@ export function ClassMap({ classes, center, userLocation }: Props) {
 
     (async () => {
       const L = (await import("leaflet")).default;
-      await import("leaflet/dist/leaflet.css");
 
       const el = document.getElementById("yoga-map");
       if (!el) return;

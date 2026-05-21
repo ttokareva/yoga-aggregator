@@ -1,5 +1,5 @@
-# Blueprint: https://render.com/docs/blueprint-spec
-# Deploy: New > Blueprint > connect GitHub repo with this file
+# Production Blueprint (no cron) — https://render.com
+# DB + API + website only. Run crawler manually when needed.
 
 databases:
   - name: yoga-db
@@ -42,17 +42,3 @@ services:
           type: web
           name: yoga-api
           envVarKey: RENDER_EXTERNAL_URL
-
-  - type: cron
-    name: yoga-crawl-weekly
-    runtime: docker
-    plan: free
-    schedule: "0 4 * * 0"
-    rootDir: backend
-    dockerfilePath: Dockerfile
-    dockerCommand: python -m app.cron_weekly
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: yoga-db
-          property: connectionString

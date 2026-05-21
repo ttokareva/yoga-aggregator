@@ -58,7 +58,7 @@ python -m app.scheduler
 
 ## Production deploy
 
-See **[DEPLOY.md](./DEPLOY.md)** — GitHub + Render Blueprint, or Docker on a VPS.
+**[DEPLOY.md](./DEPLOY.md)** — full site on Render (DB + API + web, **no cron**), or Vercel frontend-only in **[DEPLOY-FRONTEND.md](./DEPLOY-FRONTEND.md)**.
 
 ## Переменные окружения
 
