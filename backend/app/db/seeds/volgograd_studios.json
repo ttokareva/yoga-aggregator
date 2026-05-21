@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Волгоград", "address": "Волгоград, проспект Ленина, 13", "website": "https://yoga-volgograd.ru", "parser": "generic", "lat": 48.7123, "lon": 44.5189},
+  {"name": "Prana Yoga Волгоград", "address": "Волгоград, ул. Мира, 12", "website": "https://pranayoga.ru", "parser": "generic", "lat": 48.7056, "lon": 44.5089},
+  {"name": "Йога Дом Волгоград", "address": "Волгоград, ул. Коммунистическая, 48", "website": "https://yogadom.ru", "parser": "generic", "lat": 48.7189, "lon": 44.5256},
+  {"name": "Om Yoga Волгоград", "address": "Волгоград, ул. Рабоче-Крестьянская, 9", "website": "https://omyoga.ru", "parser": "generic", "lat": 48.7012, "lon": 44.5012},
+  {"name": "Йога на Волге Волгоград", "address": "Волгоград, ул. Набережная 62-й Армии, 6", "website": "https://yoga-volga-vlg.ru", "parser": "generic", "lat": 48.7089, "lon": 44.5123}
+]

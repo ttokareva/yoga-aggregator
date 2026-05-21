@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Казань", "address": "Казань, ул. Баумана, 58", "website": "https://yoga-kazan.ru", "parser": "generic", "lat": 55.7887, "lon": 49.1223},
+  {"name": "Prana Yoga Казань", "address": "Казань, ул. Пушкина, 13", "website": "https://pranayoga.ru", "parser": "generic", "lat": 55.7965, "lon": 49.1089},
+  {"name": "Йога Дом Казань", "address": "Казань, ул. Петербургская, 50", "website": "https://yogadom.ru", "parser": "generic", "lat": 55.7812, "lon": 49.1345},
+  {"name": "Om Yoga Казань", "address": "Казань, ул. Московская, 30", "website": "https://omyoga.ru", "parser": "generic", "lat": 55.8012, "lon": 49.0956},
+  {"name": "Йога на Кремлёвской", "address": "Казань, ул. Кремлёвская, 18", "website": "https://yoga-kreml-kzn.ru", "parser": "generic", "lat": 55.7989, "lon": 49.1067}
+]

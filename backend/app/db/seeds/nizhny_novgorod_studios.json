@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Йога-студия Нижний Новгород",
+    "address": "Нижний Новгород, ул. Большая Покровская, 26",
+    "website": "https://yoga-nn.ru",
+    "parser": "generic",
+    "lat": 56.3261,
+    "lon": 44.0052
+  },
+  {
+    "name": "Prana Yoga Нижний Новгород",
+    "address": "Нижний Новгород, ул. Рождественская, 26",
+    "website": "https://pranayoga.ru",
+    "parser": "generic",
+    "lat": 56.3312,
+    "lon": 44.0015
+  },
+  {
+    "name": "Йога Дом Нижний Новгород",
+    "address": "Нижний Новгород, ул. Минина, 12",
+    "website": "https://yogadom.ru",
+    "parser": "generic",
+    "lat": 56.3285,
+    "lon": 44.0028
+  },
+  {
+    "name": "Аштанга Нижний Новгород",
+    "address": "Нижний Новгород, ул. Белинского, 58",
+    "website": "https://ashtanga.ru",
+    "parser": "generic",
+    "lat": 56.3156,
+    "lon": 44.0189
+  },
+  {
+    "name": "Om Yoga Нижний Новгород",
+    "address": "Нижний Новгород, ул. Горького, 123",
+    "website": "https://omyoga.ru",
+    "parser": "generic",
+    "lat": 56.3198,
+    "lon": 43.9945
+  },
+  {
+    "name": "Йога на Волге",
+    "address": "Нижний Новгород, набережная Федоровского, 17",
+    "website": "https://yoga-volga-nn.ru",
+    "parser": "generic",
+    "lat": 56.3342,
+    "lon": 43.9876
+  }
+]

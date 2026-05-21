@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Саратов", "address": "Саратов, ул. Московская, 57", "website": "https://yoga-saratov.ru", "parser": "generic", "lat": 51.5312, "lon": 46.0289},
+  {"name": "Prana Yoga Саратов", "address": "Саратов, проспект Кирова, 15", "website": "https://pranayoga.ru", "parser": "generic", "lat": 51.5389, "lon": 46.0412},
+  {"name": "Йога Дом Саратов", "address": "Саратов, ул. Чернышевского, 88", "website": "https://yogadom.ru", "parser": "generic", "lat": 51.5289, "lon": 46.0189},
+  {"name": "Om Yoga Саратов", "address": "Саратов, ул. Радищева, 55", "website": "https://omyoga.ru", "parser": "generic", "lat": 51.5412, "lon": 46.0523},
+  {"name": "Йога на Волге Саратов", "address": "Саратов, ул. Волжская, 34", "website": "https://yoga-volga-saratov.ru", "parser": "generic", "lat": 51.5356, "lon": 46.0356}
+]

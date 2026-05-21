@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Йога 108 Санкт-Петербург",
+    "address": "Санкт-Петербург, наб. реки Фонтанки, 59",
+    "website": "https://yoga108.ru/spb",
+    "parser": "generic",
+    "lat": 59.9298,
+    "lon": 30.3382
+  },
+  {
+    "name": "Аштанга Йога Центр СПб",
+    "address": "Санкт-Петербург, ул. Рубинштейна, 8",
+    "website": "https://ashtanga.ru/spb",
+    "parser": "generic",
+    "lat": 59.9285,
+    "lon": 30.3432
+  },
+  {
+    "name": "Йога Дом СПб",
+    "address": "Санкт-Петербург, ул. Гороховая, 49",
+    "website": "https://yogadom.ru/spb",
+    "parser": "generic",
+    "lat": 59.9265,
+    "lon": 30.3185
+  },
+  {
+    "name": "Prana Yoga СПб",
+    "address": "Санкт-Петербург, ул. Маяковского, 24",
+    "website": "https://pranayoga.ru/spb",
+    "parser": "generic",
+    "lat": 59.9342,
+    "lon": 30.3551
+  },
+  {
+    "name": "Йога на Васильевском",
+    "address": "Санкт-Петербург, 7-я линия В.О., 34",
+    "website": "https://yogavas.ru",
+    "parser": "generic",
+    "lat": 59.9412,
+    "lon": 30.2785
+  },
+  {
+    "name": "Om Yoga Studio СПб",
+    "address": "Санкт-Петербург, Невский проспект, 114",
+    "website": "https://omyoga.ru/spb",
+    "parser": "generic",
+    "lat": 59.9312,
+    "lon": 30.3605
+  }
+]

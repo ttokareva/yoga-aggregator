@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Пермь", "address": "Пермь, ул. Ленина, 50", "website": "https://yoga-perm.ru", "parser": "generic", "lat": 58.0089, "lon": 56.2512},
+  {"name": "Prana Yoga Пермь", "address": "Пермь, ул. Сибирская, 12", "website": "https://pranayoga.ru", "parser": "generic", "lat": 58.0123, "lon": 56.2456},
+  {"name": "Йога Дом Пермь", "address": "Пермь, ул. Комсомольский проспект, 30", "website": "https://yogadom.ru", "parser": "generic", "lat": 58.0156, "lon": 56.2589},
+  {"name": "Om Yoga Пермь", "address": "Пермь, ул. Монастырская, 86", "website": "https://omyoga.ru", "parser": "generic", "lat": 58.0012, "lon": 56.2389},
+  {"name": "Йога на Каме", "address": "Пермь, ул. Екатерининская, 75", "website": "https://yoga-kama-perm.ru", "parser": "generic", "lat": 58.0067, "lon": 56.2623}
+]

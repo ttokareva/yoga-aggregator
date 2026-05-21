@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Йога-студия Воронеж",
+    "address": "Воронеж, проспект Революции, 45",
+    "website": "https://yoga-voronezh.ru",
+    "parser": "generic",
+    "lat": 51.6605,
+    "lon": 39.2004
+  },
+  {
+    "name": "Prana Yoga Воронеж",
+    "address": "Воронеж, ул. Плехановская, 15",
+    "website": "https://pranayoga.ru",
+    "parser": "generic",
+    "lat": 51.6752,
+    "lon": 39.1841
+  },
+  {
+    "name": "Йога Дом Воронеж",
+    "address": "Воронеж, ул. Кольцовская, 35",
+    "website": "https://yogadom.ru",
+    "parser": "generic",
+    "lat": 51.6688,
+    "lon": 39.1845
+  },
+  {
+    "name": "Аштанга Воронеж",
+    "address": "Воронеж, ул. Карла Маркса, 68",
+    "website": "https://ashtanga.ru",
+    "parser": "generic",
+    "lat": 51.6812,
+    "lon": 39.1978
+  },
+  {
+    "name": "Om Yoga Воронеж",
+    "address": "Воронеж, ул. Моисеева, 4",
+    "website": "https://omyoga.ru",
+    "parser": "generic",
+    "lat": 51.6521,
+    "lon": 39.1723
+  },
+  {
+    "name": "Stretch & Yoga",
+    "address": "Воронеж, Московский проспект, 129",
+    "website": "https://stretch-yoga-vrn.ru",
+    "parser": "generic",
+    "lat": 51.6934,
+    "lon": 39.2156
+  }
+]

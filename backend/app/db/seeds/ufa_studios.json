@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Уфа", "address": "Уфа, ул. Ленина, 67", "website": "https://yoga-ufa.ru", "parser": "generic", "lat": 54.7356, "lon": 55.9589},
+  {"name": "Prana Yoga Уфа", "address": "Уфа, ул. Октябрьской Революции, 57", "website": "https://pranayoga.ru", "parser": "generic", "lat": 54.7412, "lon": 55.9812},
+  {"name": "Йога Дом Уфа", "address": "Уфа, проспект Октября, 132", "website": "https://yogadom.ru", "parser": "generic", "lat": 54.7523, "lon": 55.9989},
+  {"name": "Om Yoga Уфа", "address": "Уфа, ул. Цюрупы, 88", "website": "https://omyoga.ru", "parser": "generic", "lat": 54.7289, "lon": 55.9456},
+  {"name": "Йога на Белой", "address": "Уфа, ул. Пушкина, 45", "website": "https://yoga-belaya-ufa.ru", "parser": "generic", "lat": 54.7389, "lon": 55.9723}
+]

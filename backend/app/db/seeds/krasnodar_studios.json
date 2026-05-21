@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Краснодар", "address": "Краснодар, ул. Красная, 122", "website": "https://yoga-krasnodar.ru", "parser": "generic", "lat": 45.0356, "lon": 38.9789},
+  {"name": "Prana Yoga Краснодар", "address": "Краснодар, ул. Северная, 324", "website": "https://pranayoga.ru", "parser": "generic", "lat": 45.0412, "lon": 38.9656},
+  {"name": "Йога Дом Краснодар", "address": "Краснодар, ул. Ставропольская, 88", "website": "https://yogadom.ru", "parser": "generic", "lat": 45.0289, "lon": 38.9912},
+  {"name": "Om Yoga Краснодар", "address": "Краснодар, ул. Гимназическая, 65", "website": "https://omyoga.ru", "parser": "generic", "lat": 45.0523, "lon": 38.9823},
+  {"name": "Йога на Кубани", "address": "Краснодар, ул. Седина, 12", "website": "https://yoga-kuban-krd.ru", "parser": "generic", "lat": 45.0312, "lon": 38.9712}
+]

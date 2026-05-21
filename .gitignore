@@ -1,0 +1,10 @@
+.env
+backend/yoga_local.db
+backend/yoga_local.db-journal
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.next/
+*.egg-info
+.DS_Store

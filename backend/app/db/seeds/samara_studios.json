@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Самара", "address": "Самара, ул. Ленинградская, 70", "website": "https://yoga-samara.ru", "parser": "generic", "lat": 53.2012, "lon": 50.1156},
+  {"name": "Prana Yoga Самара", "address": "Самара, ул. Куйбышева, 90", "website": "https://pranayoga.ru", "parser": "generic", "lat": 53.1956, "lon": 50.1012},
+  {"name": "Йога Дом Самара", "address": "Самара, Московское шоссе, 15", "website": "https://yogadom.ru", "parser": "generic", "lat": 53.1889, "lon": 50.1234},
+  {"name": "Om Yoga Самара", "address": "Самара, ул. Ново-Садовая, 162", "website": "https://omyoga.ru", "parser": "generic", "lat": 53.2123, "lon": 50.1789},
+  {"name": "Йога на Волге Самара", "address": "Самара, ул. М.Горького, 82", "website": "https://yoga-volga-smr.ru", "parser": "generic", "lat": 53.1923, "lon": 50.1089}
+]

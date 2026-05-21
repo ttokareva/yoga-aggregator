@@ -1,0 +1,7 @@
+[
+  {"name": "Йога-студия Ростов", "address": "Ростов-на-Дону, проспект Будённовский, 45", "website": "https://yoga-rostov.ru", "parser": "generic", "lat": 47.2289, "lon": 39.7123},
+  {"name": "Prana Yoga Ростов", "address": "Ростов-на-Дону, ул. Большая Садовая, 82", "website": "https://pranayoga.ru", "parser": "generic", "lat": 47.2312, "lon": 39.7012},
+  {"name": "Йога Дом Ростов", "address": "Ростов-на-Дону, ул. Социалистическая, 112", "website": "https://yogadom.ru", "parser": "generic", "lat": 47.2456, "lon": 39.7234},
+  {"name": "Om Yoga Ростов", "address": "Ростов-на-Дону, ул. Пушкинская, 120", "website": "https://omyoga.ru", "parser": "generic", "lat": 47.2189, "lon": 39.6956},
+  {"name": "Йога на Дону", "address": "Ростов-на-Дону, наб. реки Дон, 15", "website": "https://yoga-don-rostov.ru", "parser": "generic", "lat": 47.2412, "lon": 39.7089}
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Йога 108",
+    "address": "Москва, ул. Большая Дмитровка, 32, стр. 6",
+    "website": "https://yoga108.ru",
+    "phone": "+7 (495) 123-45-67",
+    "parser": "generic",
+    "lat": 55.7612,
+    "lon": 37.6145
+  },
+  {
+    "name": "Аштанга Йога Центр",
+    "address": "Москва, Кривоколенный пер., 10, стр. 5",
+    "website": "https://ashtanga.ru",
+    "parser": "generic",
+    "lat": 55.7551,
+    "lon": 37.6338
+  },
+  {
+    "name": "Йога Дом",
+    "address": "Москва, ул. Пятницкая, 53/18, стр. 1",
+    "website": "https://yogadom.ru",
+    "parser": "generic",
+    "lat": 55.7412,
+    "lon": 37.6278
+  },
+  {
+    "name": "Prana Yoga",
+    "address": "Москва, ул. Большая Ордынка, 17",
+    "website": "https://pranayoga.ru",
+    "parser": "generic",
+    "lat": 55.7415,
+    "lon": 37.6252
+  },
+  {
+    "name": "Йога Москва",
+    "address": "Москва, Ленинский проспект, 15",
+    "website": "https://yogamoscow.ru",
+    "parser": "generic",
+    "lat": 55.7234,
+    "lon": 37.6012
+  },
+  {
+    "name": "Stretch House",
+    "address": "Москва, ул. Новый Арбат, 21",
+    "website": "https://stretchhouse.ru",
+    "parser": "generic",
+    "lat": 55.7520,
+    "lon": 37.5845
+  },
+  {
+    "name": "Om Yoga Studio",
+    "address": "Москва, ул. Маросейка, 11/4, стр. 1",
+    "website": "https://omyoga.ru",
+    "parser": "generic",
+    "lat": 55.7578,
+    "lon": 37.6345
+  },
+  {
+    "name": "Йога-класс",
+    "address": "Москва, Кутузовский проспект, 36",
+    "website": "https://yoga-class.ru",
+    "parser": "generic",
+    "lat": 55.7401,
+    "lon": 37.5342
+  }
+]
